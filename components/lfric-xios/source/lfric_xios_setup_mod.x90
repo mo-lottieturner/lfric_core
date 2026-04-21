@@ -33,7 +33,8 @@ module lfric_xios_setup_mod
   use lfric_xios_utils_mod,          only: set_prime_io_mesh, parse_date_as_xios
   use linked_list_mod,               only: linked_list_type, linked_list_item_type
   use log_mod,                       only: log_event, log_level_error, &
-                                           log_level_warning, log_level_info
+                                           log_level_warning, log_level_info, &
+                                           log_level_debug, log_scratch_space
   use mesh_mod,                      only: mesh_type
   use mesh_collection_mod,           only: mesh_collection
   use model_clock_mod,               only: model_clock_type
@@ -1075,7 +1076,13 @@ contains
 
     ! Get the function space levels information
     dp_levels = real( domain_fs%get_levels(), kind=dp_xios )
+    write(log_scratch_space, '(A,I0)')              &
+      'in init_xios_axis, dp_levels is', dp_levels
+    call log_event(log_scratch_space, LOG_LEVEL_INFO)
     n_levels = size(dp_levels)
+    write(log_scratch_space, '(A,I0)')              &
+      'in init_xios_axis, n_levels is', n_levels
+    call log_event(log_scratch_space, LOG_LEVEL_INFO)
 
     call xios_get_handle("axis_definition", axis_definition)
     call xios_add_child(axis_definition, new_axis, trim(axis_id))
